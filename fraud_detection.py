@@ -28,10 +28,10 @@ if st.button("Predict"):
     }])
     input_data["balancedifforg"] = input_data["oldbalanceOrg"] - input_data["newbalanceOrig"]
     input_data["balancediffdest"] = input_data["newbalanceDest"] - input_data["oldbalanceDest"]
-    prediction = model.predict(input_data)[0]
+    prediction = model.predict_proba(input_data)[0][1]
 
-    st.subheader(f"Prediction : {int(prediction)}")
-    if prediction == 1:
+    st.write(f"Prediction : {prediction:.2%}")
+    if prediction > 0.85:
         st.error("this transaction maybe fraud")
     else:
-        st.success("this transaction is legit")
+        st.success("this transaction looks legit")
